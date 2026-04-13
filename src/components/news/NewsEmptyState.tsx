@@ -1,0 +1,18 @@
+import { Newspaper } from "lucide-react";
+
+export const NewsEmptyState = () => {
+  return (
+    <div className="flex flex-col items-center justify-center py-16 px-4 text-center">
+      <div className="w-16 h-16 rounded-full bg-muted/50 flex items-center justify-center mb-6">
+        <Newspaper className="h-8 w-8 text-muted-foreground" />
+      </div>
+      <h3 className="text-xl font-semibold text-foreground mb-2">
+        No Updates Yet
+      </h3>
+      <p className="text-muted-foreground max-w-md">
+        We're working on exciting updates for the platform. Check back soon for news about 
+        launches, feature rollouts, and platform insights.
+      </p>
+    </div>
+  );
+};

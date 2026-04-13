@@ -1,0 +1,1 @@
+UPDATE profiles SET approved_website_url = '/website/sophia-erik', is_founding_member = true WHERE id = '6ba0aa1a-a4ec-4e80-85f3-26a8b3a20100';

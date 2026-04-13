@@ -1,0 +1,1 @@
+UPDATE circles SET slug = 'art-of-thriving' WHERE id = 'cc8efdaf-eb99-410f-83ad-52d7d273eb99';

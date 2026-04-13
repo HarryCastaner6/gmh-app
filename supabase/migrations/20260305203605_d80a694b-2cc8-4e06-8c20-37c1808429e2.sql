@@ -1,0 +1,1 @@
+UPDATE profiles SET has_website_access = false WHERE id != '6ba0aa1a-a4ec-4e80-85f3-26a8b3a20100' AND has_website_access = true;

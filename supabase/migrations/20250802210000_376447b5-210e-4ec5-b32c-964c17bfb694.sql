@@ -1,0 +1,4 @@
+-- Auto-verify the admin user's email
+UPDATE auth.users 
+SET email_confirmed_at = now()
+WHERE email = 'harrycastaner@gmail.com';

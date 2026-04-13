@@ -1,0 +1,1 @@
+UPDATE circles SET slug = 'the-healing-environment-art-initiative' WHERE id = '75886fd8-95a8-4e45-a7fb-1bd4172d5214' AND slug IS NULL;

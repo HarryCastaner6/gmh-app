@@ -1,0 +1,91 @@
+
+================================================================================
+           FIND YOUR MENTOR (FYM) — TECHNICAL STACK OVERVIEW
+================================================================================
+                        Prepared: February 2026
+================================================================================
+
+
+1. WHAT IS THE WEBSITE BUILT ON?
+────────────────────────────────────────────────────────────────────────────────
+
+  Framework:        React 18 (Single Page Application)
+  Language:         TypeScript (strict type safety across the entire codebase)
+  Build Tool:       Vite (fast dev server & optimised production builds)
+  Styling:          Tailwind CSS with a custom design system
+  UI Components:    shadcn/ui (accessible, themeable component library)
+  Hosting:          Lovable Cloud (managed deployment & CI/CD)
+
+
+2. MAIN SOFTWARE SYSTEMS & WHAT THEY CONTROL
+────────────────────────────────────────────────────────────────────────────────
+
+  SUPABASE (Backend-as-a-Service)
+  ├── PostgreSQL Database    — All application data (users, circles, content,
+  │                            payments, analytics, affiliates, etc.)
+  ├── Authentication         — JWT-based auth with email/password & OAuth
+  │                            (Google, social logins)
+  ├── Edge Functions (Deno)  — Serverless backend logic (AI calls, Stripe
+  │                            webhooks, email triggers, smart tagging)
+  ├── Realtime               — WebSocket subscriptions for live chat,
+  │                            notifications, and presence
+  └── Storage                — Private & public file buckets (avatars,
+                               documents, video intros) with signed URLs
+
+  STRIPE
+  ├── Payments & Checkout    — Circle subscriptions, one-time payments
+  ├── Connect                — Mentor payouts & split payments
+  └── Billing                — Recurring billing, invoices, refunds
+
+  RESEND
+  └── Transactional Email    — Welcome emails, notifications, password resets,
+                               circle invites
+
+  GOOGLE GEMINI (AI)
+  ├── Lumina AI Assistant    — Circle insights, weekly summaries, member
+  │                            connection suggestions, resource recommendations
+  ├── Loomina AI             — Conversational mentor discovery & matching
+  └── Smart Tagging          — Auto-generated content & profile tags
+      (via Lovable AI Gateway for reliability & rate-limit handling)
+
+  KEY FRONTEND LIBRARIES
+  ├── TanStack Query         — Server state management & data caching
+  ├── React Router v6        — Client-side routing & navigation
+  ├── TipTap                 — Rich text / WYSIWYG editor
+  ├── Mapbox GL              — Interactive global mentor network map
+  ├── Recharts               — Analytics dashboards & data visualisation
+  └── Framer Motion (via CSS)— UI animations & transitions
+
+
+3. APIs & INTEGRATIONS
+────────────────────────────────────────────────────────────────────────────────
+
+  API                     Protocol        Purpose
+  ─────────────────────── ─────────────── ──────────────────────────────────────
+  Supabase PostgREST      REST            CRUD operations on all database tables
+  Supabase Realtime       WebSocket       Live updates (chat, notifications)
+  Supabase Auth           REST            User authentication & session mgmt
+  Supabase Storage        REST            File upload/download with signed URLs
+  Stripe API              REST            Payments, subscriptions, Connect
+  Stripe Webhooks         Webhook         Payment event processing
+  Resend API              REST            Transactional email delivery
+  Google Gemini API       REST            AI content generation & analysis
+  Lovable AI Gateway      REST            Proxied AI calls with rate limiting
+  Mapbox API              REST/GL JS      Map tiles & geocoding
+
+
+  SECURITY HIGHLIGHTS
+  ────────────────────────────────────────────────────────────────────────────
+  • Row Level Security (RLS) enabled on ALL database tables — users can only
+    access data they are authorised to see
+  • Server-side encrypted secrets — no API keys exposed in client code
+  • Signed URLs for private storage — time-limited access tokens for files
+  • JWT-based authentication — stateless, cryptographically signed sessions
+  • CORS headers configured on all Edge Functions
+  • All traffic served over HTTPS/TLS
+  • Edge Functions run in isolated Deno sandboxes
+
+
+================================================================================
+                              END OF DOCUMENT
+================================================================================

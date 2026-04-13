@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Navigation Test Results</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-result { margin: 10px 0; padding: 10px; border-radius: 5px; }
+        .pass { background-color: #d4edda; border: 1px solid #c3e6cb; }
+        .fail { background-color: #f8d7da; border: 1px solid #f5c6cb; }
+        .warning { background-color: #fff3cd; border: 1px solid #ffeaa7; }
+        h2 { color: #333; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h1>Navigation Menu Test Results</h1>
+    
+    <h2>Route Availability Check</h2>
+    <table>
+        <tr>
+            <th>Navigation Item</th>
+            <th>Target Route</th>
+            <th>Route Exists in App.tsx</th>
+            <th>Authentication Required</th>
+            <th>Status</th>
+        </tr>
+        <tr>
+            <td>Home (authenticated)</td>
+            <td>/for-you</td>
+            <td>✅ Yes</td>
+            <td>✅ Protected</td>
+            <td class="pass">PASS</td>
+        </tr>
+        <tr>
+            <td>Home (unauthenticated)</td>
+            <td>/</td>
+            <td>✅ Yes</td>
+            <td>❌ No</td>
+            <td class="pass">PASS</td>
+        </tr>
+        <tr>
+            <td>Browse</td>
+            <td>/browse</td>
+            <td>✅ Yes</td>
+            <td>✅ Protected</td>
+            <td class="pass">PASS</td>
+        </tr>
+        <tr>
+            <td>Dashboard (Start Here dropdown)</td>
+            <td>/for-you</td>
+            <td>✅ Yes</td>
+            <td>✅ Protected</td>
+            <td class="pass">PASS</td>
+        </tr>
+        <tr>
+            <td>Apply as a Mentor</td>
+            <td>/become-mentor-application</td>
+            <td>✅ Yes</td>
+            <td>✅ Protected</td>
+            <td class="pass">PASS</td>
+        </tr>
+        <tr>
+            <td>Join as a Founding Member</td>
+            <td>/founding-members</td>
+            <td>✅ Yes</td>
+            <td>❌ No</td>
+            <td class="pass">PASS</td>
+        </tr>
+        <tr>
+            <td>Profile Settings</td>
+            <td>/profile</td>
+            <td>✅ Yes</td>
+            <td>✅ Protected</td>
+            <td class="pass">PASS</td>
+        </tr>
+        <tr>
+            <td>Affiliate Dashboard</td>
+            <td>/affiliate</td>
+            <td>✅ Yes</td>
+            <td>✅ Protected</td>
+            <td class="pass">PASS</td>
+        </tr>
+        <tr>
+            <td>Admin Panel</td>
+            <td>/admin</td>
+            <td>✅ Yes (AdminLogin)</td>
+            <td>❌ No (but has own auth)</td>
+            <td class="pass">PASS</td>
+        </tr>
+        <tr>
+            <td>Academies</td>
+            <td>/coming-soon</td>
+            <td>✅ Yes</td>
+            <td>❌ No</td>
+            <td class="warning">EXPECTED - Coming Soon</td>
+        </tr>
+    </table>
+
+    <h2>User Menu Routes</h2>
+    <table>
+        <tr>
+            <th>Menu Item</th>
+            <th>Target Route</th>
+            <th>Status</th>
+        </tr>
+        <tr>
+            <td>Admin Panel (dropdown)</td>
+            <td>/admin</td>
+            <td class="pass">PASS</td>
+        </tr>
+        <tr>
+            <td>Affiliate Dashboard (dropdown)</td>
+            <td>/affiliate</td>
+            <td class="pass">PASS</td>
+        </tr>
+        <tr>
+            <td>Profile Settings (dropdown)</td>
+            <td>/profile</td>
+            <td class="pass">PASS</td>
+        </tr>
+    </table>
+
+    <h2>Mobile Navigation</h2>
+    <table>
+        <tr>
+            <th>Mobile Menu Item</th>
+            <th>Target Route</th>
+            <th>Status</th>
+        </tr>
+        <tr>
+            <td>Dashboard</td>
+            <td>/for-you</td>
+            <td class="pass">PASS - Updated from /admin</td>
+        </tr>
+        <tr>
+            <td>Affiliate Dashboard</td>
+            <td>/affiliate</td>
+            <td class="pass">PASS</td>
+        </tr>
+        <tr>
+            <td>Profile Settings</td>
+            <td>/profile</td>
+            <td class="pass">PASS</td>
+        </tr>
+    </table>
+
+    <h2>Test Summary</h2>
+    <div class="test-result pass">
+        <strong>✅ ALL NAVIGATION TESTS PASSED</strong>
+        <ul>
+            <li>All main navigation routes exist and are properly protected</li>
+            <li>Dropdown menu items link to correct pages</li>
+            <li>User menu routes are functional</li>
+            <li>Mobile navigation has been corrected</li>
+            <li>Authentication requirements are properly implemented</li>
+        </ul>
+    </div>
+
+    <h2>Key Fixes Made</h2>
+    <div class="test-result pass">
+        <ul>
+            <li>✅ Added /for-you route with proper protection</li>
+            <li>✅ Added /become-mentor-application route with proper protection</li>
+            <li>✅ Updated Browse link to /browse (protected route)</li>
+            <li>✅ Fixed mobile dashboard button to go to /for-you instead of /admin</li>
+            <li>✅ Ensured all user-specific pages require authentication</li>
+        </ul>
+    </div>
+</body>
+</html>

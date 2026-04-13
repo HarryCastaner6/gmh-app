@@ -1,0 +1,199 @@
+project_id = "uykemckvzljosmkvcmvd"
+
+[functions.send-affiliate-link-webhook]
+verify_jwt = false
+
+[functions.create-test-payment]
+verify_jwt = true
+
+[functions.stripe-payment-test]
+verify_jwt = false
+
+[functions.verify-test-payment]
+verify_jwt = true
+
+[functions.create-founding-member-checkout]
+verify_jwt = false
+
+[functions.process-founding-member-payment]
+verify_jwt = false
+
+[functions.get-founding-member-session]
+verify_jwt = false
+
+[functions.create-founding-member-account]
+verify_jwt = false
+
+[functions.admin-update-user-password]
+verify_jwt = false
+
+[functions.admin-create-founding-member]
+verify_jwt = false
+
+[functions.chat-assistant]
+verify_jwt = true
+
+[functions.coming-soon-signup]
+verify_jwt = false
+
+[functions.admin-create-mentor]
+verify_jwt = false
+
+[functions.admin-delete-mentor]
+verify_jwt = false
+
+[functions.create-admin-user]
+verify_jwt = false
+
+[functions.auto-register-affiliate]
+verify_jwt = true
+
+[functions.lumina-ai]
+verify_jwt = false
+
+[functions.create-membership-checkout]
+verify_jwt = true
+
+[functions.process-membership-payment]
+verify_jwt = false
+
+[functions.calculate-match-scores]
+verify_jwt = true
+
+[functions.create-support-admin]
+verify_jwt = false
+
+[functions.track-referral-click]
+verify_jwt = false
+
+[functions.link-referral-on-signup]
+verify_jwt = false
+
+[functions.forward-webhook]
+verify_jwt = false
+
+[functions.register-rsvp]
+verify_jwt = false
+
+[functions.track-affiliate-conversion]
+verify_jwt = false
+
+[functions.send-affiliate-link]
+verify_jwt = false
+
+[functions.process-affiliate-payouts]
+verify_jwt = false
+
+[functions.check-founding-email]
+verify_jwt = false
+
+[functions.create-founding-member-account-by-email]
+verify_jwt = false
+
+[functions.send-founding-member-invitation]
+verify_jwt = false
+
+[functions.admin-delete-test-account]
+verify_jwt = false
+
+[functions.admin-delete-user]
+verify_jwt = false
+
+[functions.affiliate-link-finder]
+verify_jwt = false
+
+[functions.create-circle-checkout]
+verify_jwt = true
+
+[functions.circle-lumina-chat]
+verify_jwt = true
+
+[functions.lumina-onboarding]
+verify_jwt = true
+
+[functions.generate-smart-tags]
+verify_jwt = false
+
+[functions.normalize-tag]
+verify_jwt = false
+
+[functions.circle-lumina-insights]
+verify_jwt = true
+
+[functions.stripe-connect-onboard]
+verify_jwt = true
+
+[functions.stripe-connect-status]
+verify_jwt = true
+
+[functions.create-circle-product]
+verify_jwt = true
+
+[functions.lumina-circle-wizard]
+verify_jwt = true
+
+[functions.stripe-circle-webhook]
+verify_jwt = false
+
+[functions.join-free-circle]
+verify_jwt = true
+
+[functions.circle-customer-portal]
+verify_jwt = true
+
+[functions.check-circle-subscription]
+verify_jwt = true
+
+[functions.send-circle-notification-email]
+verify_jwt = false
+
+[functions.auto-tag-content]
+verify_jwt = false
+
+[functions.create-handle-checkout]
+verify_jwt = true
+
+[functions.lumina-mentor-suggestions]
+verify_jwt = true
+
+[functions.create-plan-checkout]
+verify_jwt = true
+
+[functions.check-plan-subscription]
+verify_jwt = true
+
+[functions.plan-customer-portal]
+verify_jwt = true
+
+[functions.process-plan-payment]
+verify_jwt = false
+
+[functions.create-feature-checkout]
+verify_jwt = true
+
+[functions.send-mentor-status-email]
+verify_jwt = false
+
+[functions.ai-review-mentor-application]
+verify_jwt = false
+
+[functions.scheduled-backup]
+verify_jwt = false
+
+[functions.admin-delete-circle]
+verify_jwt = false
+
+[functions.report-error]
+verify_jwt = false
+
+[functions.platform-health-check]
+verify_jwt = false
+
+[functions.generate-password-reset]
+verify_jwt = false
+
+[functions.send-password-reset-email]
+verify_jwt = false
+
+[functions.scan-content]
+verify_jwt = false

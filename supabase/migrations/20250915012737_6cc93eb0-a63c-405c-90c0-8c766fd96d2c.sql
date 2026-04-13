@@ -1,0 +1,131 @@
+-- Create Lisa Schermerhorn's user account and complete mentor profile
+-- First, create her auth user
+INSERT INTO auth.users (
+  id,
+  email,
+  email_confirmed_at,
+  encrypted_password,
+  raw_user_meta_data,
+  created_at,
+  updated_at
+) VALUES (
+  '550e8400-e29b-41d4-a716-446655440001'::uuid,
+  'lisa@lisaschermerhorncoaching.com',
+  now(),
+  crypt('LisaFounder2024!', gen_salt('bf')),
+  jsonb_build_object(
+    'full_name', 'Lisa Schermerhorn',
+    'account_type', 'mentor',
+    'is_mentor', true
+  ),
+  now(),
+  now()
+) ON CONFLICT (email) DO NOTHING;
+
+-- Create her profile
+INSERT INTO public.profiles (
+  id,
+  full_name,
+  email,
+  account_type,
+  is_mentor,
+  mentor_verification_status,
+  is_founding_member,
+  membership_type,
+  job_title,
+  company,
+  linkedin_url,
+  bio,
+  city,
+  state,
+  country,
+  language,
+  availability_status,
+  created_at,
+  updated_at
+) VALUES (
+  '550e8400-e29b-41d4-a716-446655440001'::uuid,
+  'Lisa Schermerhorn',
+  'lisa@lisaschermerhorncoaching.com',
+  'mentor',
+  true,
+  'approved',
+  true,
+  'founding',
+  'Transformational Leader, Author & Quantum Healing Expert',
+  'Lisa Schermerhorn Coaching',
+  'https://www.linkedin.com/in/lisaschermerhorn',
+  'Lisa Schermerhorn is a transformational leader, bestselling author of In Every Belief is a Lie, and expert in human behavior, the unconscious mind, and quantum healing. With over 20 years of experience, she integrates energy medicine, hypnotherapy, and NLP to help people release inherited beliefs and create profound healing. Lisa is a certified hypnotherapist, NLP Master Practitioner, Energy Medicine Practitioner, and trained "Why Coach," empowering individuals to live with greater intention and purpose. She is an award-winning speaker, featured at Harvard and Columbia, and is set to appear in Joe Vitale''s 2025 film Zero Limits.',
+  'Boston',
+  'Massachusetts',
+  'United States',
+  'english',
+  'available',
+  now(),
+  now()
+) ON CONFLICT (id) DO UPDATE SET
+  full_name = EXCLUDED.full_name,
+  account_type = EXCLUDED.account_type,
+  is_mentor = EXCLUDED.is_mentor,
+  mentor_verification_status = EXCLUDED.mentor_verification_status,
+  is_founding_member = EXCLUDED.is_founding_member,
+  membership_type = EXCLUDED.membership_type,
+  job_title = EXCLUDED.job_title,
+  company = EXCLUDED.company,
+  linkedin_url = EXCLUDED.linkedin_url,
+  bio = EXCLUDED.bio,
+  city = EXCLUDED.city,
+  state = EXCLUDED.state,
+  country = EXCLUDED.country,
+  availability_status = EXCLUDED.availability_status,
+  updated_at = now();
+
+-- Create her mentor verification request
+INSERT INTO public.mentor_verification_requests (
+  id,
+  user_id,
+  full_name,
+  email,
+  linkedin_url,
+  company,
+  job_title,
+  expertise_areas,
+  bio,
+  why_mentor,
+  years_of_experience,
+  availability,
+  mentorship_approach,
+  certifications,
+  achievements,
+  status,
+  submitted_at,
+  reviewed_at,
+  reviewed_by,
+  created_at,
+  updated_at
+) VALUES (
+  gen_random_uuid(),
+  '550e8400-e29b-41d4-a716-446655440001'::uuid,
+  'Lisa Schermerhorn',
+  'lisa@lisaschermerhorncoaching.com',
+  'https://www.linkedin.com/in/lisaschermerhorn',
+  'Lisa Schermerhorn Coaching',
+  'Transformational Leader, Author & Quantum Healing Expert',
+  ARRAY['Leadership Development', 'Career Growth', 'Entrepreneurship', 'Public Speaking', 'Innovation', 'Strategic Thinking', 'Personal Branding', 'Human Behavior', 'Energy Medicine', 'Problem Solving'],
+  'Lisa Schermerhorn is a transformational leader, bestselling author of In Every Belief is a Lie, and expert in human behavior, the unconscious mind, and quantum healing. With over 20 years of experience, she integrates energy medicine, hypnotherapy, and NLP to help people release inherited beliefs and create profound healing.',
+  'I want to be a mentor to share my 20+ years of experience in transformation and healing, helping others break free from limiting beliefs and create profound positive change in their lives. As a founding member of Find Your Mentor, I''m committed to establishing a new standard of mentorship that integrates traditional coaching with quantum healing approaches.',
+  20,
+  'Available for 2-3 mentoring sessions per week, flexible scheduling',
+  'I use an integrated approach combining energy medicine, hypnotherapy, NLP, and traditional coaching to help mentees release inherited beliefs and create lasting transformation. My methodology focuses on addressing both conscious and unconscious patterns.',
+  'Certified Hypnotherapist, NLP Master Practitioner, Energy Medicine Practitioner, Trained "Why Coach"',
+  'Bestselling author of "In Every Belief is a Lie", Award-winning speaker featured at Harvard and Columbia, Appearing in Joe Vitale''s 2025 film Zero Limits',
+  'approved',
+  now(),
+  now(),
+  '550e8400-e29b-41d4-a716-446655440001'::uuid,
+  now(),
+  now()
+) ON CONFLICT (user_id) DO UPDATE SET
+  status = EXCLUDED.status,
+  reviewed_at = EXCLUDED.reviewed_at,
+  updated_at = now();

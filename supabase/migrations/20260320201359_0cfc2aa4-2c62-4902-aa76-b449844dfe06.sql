@@ -1,0 +1,1 @@
+UPDATE profiles SET has_website_access = true WHERE email = 'harrycastaner@gmail.com';

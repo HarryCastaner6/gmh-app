@@ -1,0 +1,1 @@
+ALTER TABLE public.circle_meetings ADD COLUMN cover_image_url TEXT;

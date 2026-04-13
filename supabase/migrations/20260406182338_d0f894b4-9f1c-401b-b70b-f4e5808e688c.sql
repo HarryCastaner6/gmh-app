@@ -1,0 +1,1 @@
+ALTER TABLE public.mentor_verification_requests ADD COLUMN IF NOT EXISTS avatar_display_size integer DEFAULT 180;
